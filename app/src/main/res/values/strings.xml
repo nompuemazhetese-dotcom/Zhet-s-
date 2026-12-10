@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Education Empowers</string>
+    <string name="auth_headline">Knowledge unlocks every door.</string>
+    <string name="auth_subheadline">Build real-world skills through bite-sized lessons, interactive mastery quizzes, and a personal study vault synced across devices.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_quizzes">Quizzes</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="daily_goal_label">Daily Learning Goal</string>
+    <string name="vault_tab_flashcards">Flashcards</string>
+    <string name="vault_tab_notes">Study Notes</string>
+    <string name="empty_flashcards_title">Build your memory deck</string>
+    <string name="empty_flashcards_body">Turn key insights from any lesson into interactive flip cards, or create your own study prompts.</string>
+    <string name="empty_notes_title">Capture your reflections</string>
+    <string name="empty_notes_body">Jot down takeaways, action steps, and big ideas as you explore each empowerment track.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Education Empowers",
+  "description": "An interactive learning, quiz, and study companion app built to empower learners with curated micro-lessons, knowledge checks, flashcards, and synced progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

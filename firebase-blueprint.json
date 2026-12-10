@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, daily study goal, and total empowerment XP.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the learner." },
+        "displayName": { "type": "string", "description": "Learner display name (1..80 chars)." },
+        "dailyGoalLessons": { "type": "integer", "description": "Daily target number of lessons (1..10)." },
+        "totalXp": { "type": "integer", "description": "Cumulative XP earned from lessons and quizzes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was updated." }
+      },
+      "required": ["userId", "displayName", "dailyGoalLessons", "totalXp", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Completion state for a curated micro-lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "description": "Identifier of the completed micro-lesson." },
+        "trackId": { "type": "string", "description": "Parent learning track identifier." },
+        "completed": { "type": "boolean", "description": "Whether the lesson is marked completed." },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when first completed." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest update." }
+      },
+      "required": ["lessonId", "trackId", "completed", "completedAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded mastery quiz attempt and score.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "description": "Track identifier for the quiz." },
+        "trackTitle": { "type": "string", "description": "Human-readable track title." },
+        "score": { "type": "integer", "description": "Number of correct answers." },
+        "totalQuestions": { "type": "integer", "description": "Total questions in the quiz." },
+        "xpEarned": { "type": "integer", "description": "XP awarded for this attempt." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of quiz completion." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of record." }
+      },
+      "required": ["trackId", "trackTitle", "score", "totalQuestions", "xpEarned", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Learner-authored study flashcard with mastery status.",
+      "type": "object",
+      "properties": {
+        "front": { "type": "string", "description": "Prompt or question side (1..300 chars)." },
+        "back": { "type": "string", "description": "Answer or key takeaway side (1..600 chars)." },
+        "topic": { "type": "string", "description": "Learning topic label (1..60 chars)." },
+        "mastered": { "type": "boolean", "description": "Whether the learner marked this card mastered." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when card was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when card was updated." }
+      },
+      "required": ["front", "back", "topic", "mastered", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Learner-authored study reflection or summary note.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Note headline (1..120 chars)." },
+        "content": { "type": "string", "description": "Note body text (1..2000 chars)." },
+        "topic": { "type": "string", "description": "Associated topic label (1..60 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when note was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when note was updated." }
+      },
+      "required": ["title", "content", "topic", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and XP totals."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-user micro-lesson completion progress."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Per-user quiz scores and XP history."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Per-user interactive study flashcards."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Per-user personal study notes."
+    }
+  }
+}
